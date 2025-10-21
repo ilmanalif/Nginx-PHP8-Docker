@@ -1,0 +1,60 @@
+name: linuxserver-nginx
+services:
+    app:
+        cpu_shares: 90
+        command: []
+        container_name: nginx-php8
+        deploy:
+            resources:
+                limits:
+                    memory: "3763339264"
+        environment:
+            NGINX_AUTORELOAD: ""
+            NGINX_AUTORELOAD_WATCHLIST: ""
+            PGID: "1000"
+            PUID: "1000"
+            TZ: Asia/Jakarta
+        hostname: nginx-php8
+        image: linuxserver/nginx:1.28.0
+        labels:
+            icon: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nginx-banner.png
+        networks:
+            default: null
+        ports:
+            - target: 80
+              published: "8880"
+              protocol: tcp
+            - target: 443
+              published: "8443"
+              protocol: tcp
+        restart: unless-stopped
+        volumes:
+            - type: bind
+              source: /DATA/AppData/nginx-php8/config
+              target: /config
+networks:
+    default:
+        name: linuxserver-nginx_default
+x-casaos:
+    architectures:
+        - amd64
+        - arm64
+    author: WisdomSky
+    category: LinuxServer.io
+    description:
+        en_us: Nginx is a simple webserver with php support. The config files reside in /config for easy user customization.
+    developer: LinuxServer.io
+    hostname: ""
+    icon: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nginx-banner.png
+    index: /
+    is_uncontrolled: false
+    main: app
+    port_map: "8880"
+    scheme: http
+    store_app_id: linuxserver-nginx
+    tagline:
+        en_us: A simple webserver with php support. The config files reside in /config for easy user customization.
+    thumbnail: https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nginx-banner.png
+    title:
+        custom: nginx-php8
+        en_us: Nginx
